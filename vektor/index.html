@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Вектор — ассистент личного бренда Елизаветы Вединой</title>
+  <meta name="description" content="Учебный ИИ-ассистент личного бренда: системный промпт, база знаний, сценарии и локальное демо без ключей." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <button class="brand" type="button" data-go="overview" aria-label="На обзор">
+        <span class="mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M3 15 L8 3 L11 9 L15 6 L12 15 Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">ВЕКТОР</span>
+          <span class="brand-sub">Ассистент личного бренда</span>
+        </span>
+      </button>
+      <nav aria-label="Разделы">
+        <button class="nav-btn" type="button" data-go="overview">Обзор</button>
+        <button class="nav-btn" type="button" data-go="knowledge">База знаний</button>
+        <button class="nav-btn" type="button" data-go="scenarios">Сценарии</button>
+        <button class="nav-btn" type="button" data-go="demo">Демо</button>
+        <button class="nav-btn" type="button" data-go="examples">Примеры</button>
+        <button class="nav-btn" type="button" data-go="prompt">Промпт</button>
+        <button class="nav-btn" type="button" data-go="idz">Для ИДЗ</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="view" data-view="overview">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Пункт 4.5 · ИДЗ «Личный бренд»</p>
+          <h1>Ассистент, который не додумывает ваш опыт</h1>
+          <p class="lede">«Вектор» помогает Елизавете Вединой развивать ценность и делать её видимой: единое позиционирование, кейсы, тексты и подготовка к отбору на роль Junior Product / Project Manager в B2B IT.</p>
+          <div class="hero-actions">
+            <button class="btn btn-accent" type="button" data-go="demo">Открыть демо</button>
+            <button class="btn btn-ghost" type="button" data-go="scenarios">Смотреть сценарии</button>
+            <button class="btn btn-ghost" type="button" data-go="idz">Текст для ИДЗ</button>
+          </div>
+        </div>
+        <aside class="hero-aside">
+          <strong>Как это устроено</strong>
+          <p>1. Системный промпт задаёт роль и запрет на выдуманные достижения.</p>
+          <p>2. База знаний держит только подтверждённые факты.</p>
+          <p>3. Сценарии собирают готовый результат: таблицу, текст или план.</p>
+          <p>Локальный режим работает без ключей и без интернета. Пакет промпта можно скопировать в любую языковую модель.</p>
+        </aside>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <h3>Ценность</h3>
+          <p class="muted">Закрытие пробелов, оформление кейсов, подготовка к собеседованию — развитие себя как человеческого ресурса.</p>
+        </article>
+        <article class="card">
+          <h3>Видимость</h3>
+          <p class="muted">Единый заголовок, «О себе», контент-план и черновики заметок в ритме: 1 кейс в квартал, 1 заметка в месяц.</p>
+        </article>
+        <article class="card">
+          <h3>Честность</h3>
+          <p class="muted">Никаких выдуманных KPI и внутренних документов работодателя. Пробел называется пробелом.</p>
+        </article>
+      </div>
+
+      <section class="panel">
+        <p class="eyebrow">Самооценка компетенций</p>
+        <h2>Где уже есть доказательство, а где план</h2>
+        <p class="muted">Шкала 1–5 из ИДЗ — учебная самооценка, не аттестация работодателя и не требования конкретной вакансии.</p>
+        <div class="table-wrap">
+          <table id="comp-table"></table>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" data-view="knowledge">
+      <div class="panel">
+        <p class="eyebrow">База знаний</p>
+        <h2>Факты, на которые опирается ассистент</h2>
+        <p class="muted">Если факта здесь нет, локальный движок и системный промпт требуют это прямо сказать, а не додумать.</p>
+        <div class="toolbar">
+          <button class="btn btn-ink" type="button" id="btn-copy-knowledge">Скопировать базу знаний</button>
+        </div>
+      </div>
+      <div class="facts" id="knowledge-facts"></div>
+      <div class="grid-2">
+        <section class="panel">
+          <h3>Конструкция бренда</h3>
+          <div class="table-wrap"><table id="knowledge-brand"></table></div>
+        </section>
+        <section class="panel">
+          <h3>Навыки</h3>
+          <p><strong>Подтверждено практикой</strong></p>
+          <ul id="skill-yes"></ul>
+          <p><strong>В развитии</strong></p>
+          <ul id="skill-dev"></ul>
+        </section>
+      </div>
+      <div class="grid-2">
+        <section class="panel">
+          <h3>Пометки и уточнения</h3>
+          <ul id="knowledge-notes"></ul>
+        </section>
+        <section class="panel">
+          <h3>Не выдавать за сделанное</h3>
+          <ul id="knowledge-open"></ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" data-view="scenarios">
+      <div class="panel">
+        <p class="eyebrow">Восемь сценариев</p>
+        <h2>Готовые режимы работы</h2>
+        <p class="muted">Кнопка «Промпт» копирует пакет: системная инструкция + база знаний + сценарий. Его можно вставить в ChatGPT, YandexGPT, GigaChat или Cursor.</p>
+      </div>
+      <div class="grid-2" id="scenario-grid"></div>
+    </section>
+
+    <section class="view" data-view="demo">
+      <div class="panel">
+        <p class="eyebrow">Демонстрация</p>
+        <h2>Собрать ответ локально</h2>
+        <p class="lede" id="scenario-lead"></p>
+      </div>
+      <div class="demo-layout">
+        <form class="panel" onsubmit="return false;">
+          <label for="scenario-select">Сценарий</label>
+          <select id="scenario-select"></select>
+          <label for="scenario-input" id="input-label" style="margin-top:14px">Вводные</label>
+          <textarea id="scenario-input"></textarea>
+          <div class="row-actions">
+            <button class="btn btn-accent" type="button" id="btn-run">Собрать ответ</button>
+            <button class="btn btn-ghost" type="button" id="btn-example">Показать пример</button>
+            <button class="btn btn-ink" type="button" id="btn-copy-pack">Скопировать пакет промпта</button>
+          </div>
+        </form>
+        <div class="panel output" id="demo-output" tabindex="-1">
+          <p class="note">Выберите сценарий и нажмите «Собрать ответ». Для сопоставления с вакансией уже подставлен учебный пример: в нём есть и сильные пересечения, и честный пробел по SQL.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" data-view="examples">
+      <div class="panel">
+        <p class="eyebrow">Демонстрация для ИДЗ</p>
+        <h2>Примеры диалогов на данных Лизы</h2>
+        <p class="muted">Короткие фрагменты из полного файла examples.md. Их можно показывать на защите как ожидаемое поведение ассистента.</p>
+      </div>
+      <div id="example-list"></div>
+    </section>
+
+    <section class="view" data-view="prompt">
+      <div class="panel">
+        <p class="eyebrow">Настройка</p>
+        <h2>Системный промпт</h2>
+        <p class="muted">Эту инструкцию нужно вставлять в системное поле модели. Вместе с базой знаний и сценарием она и есть «настроенный ассистент».</p>
+        <div class="toolbar">
+          <button class="btn btn-ink" type="button" id="btn-copy-prompt">Скопировать промпт</button>
+        </div>
+        <pre id="system-prompt" class="prompt-box"></pre>
+      </div>
+    </section>
+
+    <section class="view" data-view="idz">
+      <div class="panel">
+        <p class="eyebrow">Для презентации и защиты</p>
+        <h2>Короткое описание инструмента</h2>
+        <p class="muted">Готовый текст от первого лица. Ссылка на ассистент: <a href="https://lylopl.github.io/uchr-idz/vektor/">https://lylopl.github.io/uchr-idz/vektor/</a></p>
+        <div class="toolbar">
+          <button class="btn btn-ink" type="button" id="btn-copy-idz">Скопировать текст</button>
+        </div>
+        <div id="idz-text" class="prompt-box"></div>
+        <div class="qr-box">
+          <img src="assets/qr-local.png" alt="QR-код со ссылкой на ассистент «Вектор»: https://lylopl.github.io/uchr-idz/vektor/" width="160" height="160" />
+          <div>
+            <h3>Про QR-код</h3>
+            <p>QR-код ведёт на эту страницу: <a href="https://lylopl.github.io/uchr-idz/vektor/">https://lylopl.github.io/uchr-idz/vektor/</a>. Его можно поставить на слайд 5.1 roadmap.</p>
+                      </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Учебный прототип к ИДЗ «Личный бренд» · Ведина Елизавета · 2026 · без ключей в коде
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
