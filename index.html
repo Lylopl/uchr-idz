@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ИДЗ «Личный бренд»: цифровые решения</title>
+<meta name="description" content="Цифровые решения к ИДЗ «Личный бренд» по курсу «Управление человеческими ресурсами»: ассистент «Вектор», помощник старосты, карьерный мультиагент.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F7FC;--card:#fff;--ink:#1B2433;--muted:#6B7A90;--line:#E3EAF5;--accent:#2F8FE5;--accent-d:#1F73C2;--accent-soft:#E6F1FD;--radius:22px;
+ --font-h:"Unbounded","Segoe UI",system-ui,sans-serif;--font:"Onest","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);font-size:16px;line-height:1.5;color:var(--ink);background:var(--bg);
+ background-image:radial-gradient(620px 360px at 100% -60px,#DCEBFB 0,transparent 70%),radial-gradient(480px 320px at -80px 420px,#E6F0FC 0,transparent 70%);background-repeat:no-repeat}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{padding:64px 0 28px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:500;color:var(--accent-d);background:var(--accent-soft);padding:6px 12px;border-radius:999px;margin-bottom:18px}
+h1{font-family:var(--font-h);font-weight:600;font-size:clamp(26px,4.2vw,42px);line-height:1.2;margin:0 0 18px;letter-spacing:-.01em}
+.author{font-size:17px;margin:0 0 4px}
+.course{color:var(--muted);margin:0}
+h2{font-family:var(--font-h);font-weight:500;font-size:20px;margin:36px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border-radius:var(--radius);padding:26px 24px 24px;box-shadow:0 8px 28px rgba(47,143,229,.10);display:flex;flex-direction:column;border:1px solid var(--line)}
+.tag{align-self:flex-start;font-size:12.5px;font-weight:600;color:var(--accent-d);background:var(--accent-soft);padding:5px 10px;border-radius:999px;margin-bottom:14px}
+.card h3{font-family:var(--font-h);font-weight:500;font-size:18px;margin:0 0 10px;line-height:1.3}
+.card p{margin:0 0 14px;color:#3A475C}
+.card ul{margin:0 0 18px;padding-left:18px;color:#3A475C;font-size:14.5px}
+.card li{margin:4px 0}
+.btn{margin-top:auto;align-self:flex-start;display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:500;padding:11px 18px;border-radius:12px;transition:background .15s}
+.btn:hover{background:var(--accent-d)}
+.links{font-size:14px;margin-top:12px}
+.links a{color:var(--accent-d)}
+footer{margin:48px 0 32px;color:var(--muted);font-size:14px}
+a:focus-visible{outline:3px solid rgba(47,143,229,.45);outline-offset:2px}
+@media (max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.grid{grid-template-columns:1fr}header{padding-top:40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Курс «Управление человеческими ресурсами»</span>
+    <h1>ИДЗ «Личный бренд»: цифровые решения</h1>
+    <p class="author">Ведина Елизавета, гр. 3692, СПбГЭТУ «ЛЭТИ»</p>
+    <p class="course">Три цифровых решения: пункт 4.5 индивидуального задания и два дополнительных решения</p>
+  </header>
+
+  <main>
+    <h2>Решения</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="tag">Пункт 4.5 · ИИ-ассистент</span>
+        <h3>«Вектор»: ассистент личного бренда</h3>
+        <p>ИИ-ассистент для развития личного бренда: системный промпт, база знаний, восемь сценариев и демо, которое работает без ключей.</p>
+        <ul>
+          <li>Аудит профиля и сопоставление с вакансией</li>
+          <li>Подготовка к собеседованию по STAR</li>
+          <li>Контент-план и тексты для бренда</li>
+        </ul>
+        <a class="btn" href="vektor/">Открыть «Вектор»</a>
+        <div class="links"><a href="vektor/docs/README.md">Документация</a></div>
+      </article>
+
+      <article class="card">
+        <span class="tag">Дополнительно · +0,5</span>
+        <h3>Помощник старосты</h3>
+        <p>Приложение для старосты группы: дедлайны, кто что сдал, долги и готовые тексты напоминаний. Полезно всей группе.</p>
+        <ul>
+          <li>Дашборд с показателями сдачи</li>
+          <li>Матрица сдачи по студентам и заданиям</li>
+          <li>Напоминания для чата группы (только копирование)</li>
+        </ul>
+        <a class="btn" href="starosta/">Открыть помощника</a>
+        <div class="links"><a href="starosta/README.md">Документация</a> · <a href="starosta/screenshots/contact_sheet.jpg">Скриншоты</a></div>
+      </article>
+
+      <article class="card">
+        <span class="tag">Дополнительно · +0,25 и +0,25</span>
+        <h3>Карьерный мультиагент и агент откликов</h3>
+        <p>Одна программа с двумя частями: агент откликов на вакансии и мультиагентная система для профессионального развития.</p>
+        <ul>
+          <li>Оценка вакансий и письма под каждую из них</li>
+          <li>Семь агентов с ролями, Критик проверяет результат</li>
+          <li>Работает офлайн, ничего не отправляет</li>
+        </ul>
+        <a class="btn" href="career-agents/">Открыть описание</a>
+        <div class="links"><a href="career-agents/career-agents.zip" download>Скачать код (zip)</a></div>
+      </article>
+    </div>
+  </main>
+
+  <footer>Учебные прототипы. Данные в демо вымышленные. Ключей и паролей в коде нет.</footer>
+</div>
+</body>
+</html>
