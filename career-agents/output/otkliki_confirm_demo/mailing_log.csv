@@ -1,0 +1,5 @@
+﻿Дата;Вакансия;Компания;Зарплата;Режим;Статус;Ссылка;Примечание;id
+2026-12-09 19:44;Junior Product Manager (B2B SaaS);ООО «Северный Контур Лабс» (вымышленная);90000-120000;confirm;ОТКАЗ;https://example.com/vacancy/d1;реальная отправка выключена в config.py (SENDING_ENABLED = False);D1
+2026-12-09 19:44;Системный аналитик (junior), телеком;Компания «Нева Телеком Системс» (вымышленная);85000-110000;confirm;ОТКАЗ;https://example.com/vacancy/d2;реальная отправка выключена в config.py (SENDING_ENABLED = False);D2
+2026-12-09 19:44;Продуктовый аналитик;ООО «Балтика Дата» (вымышленная);100000-140000;confirm;ОТКАЗ;https://example.com/vacancy/d3;реальная отправка выключена в config.py (SENDING_ENABLED = False);D3
+2026-12-09 19:44;Координатор IT-проектов (junior project manager);ООО «Лаборатория Невский Код» (вымышленная);70000-95000;confirm;ОТКАЗ;https://example.com/vacancy/d5;реальная отправка выключена в config.py (SENDING_ENABLED = False);D5
