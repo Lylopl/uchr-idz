@@ -1,0 +1,148 @@
+[
+  {
+    "id": "D1",
+    "company": "ООО «Северный Контур Лабс» (вымышленная)",
+    "title": "Junior Product Manager (B2B SaaS)",
+    "to": "hr@example.com",
+    "url": "https://example.com/vacancy/d1",
+    "salary": "90000-120000",
+    "score": 83,
+    "verdict": "подходит",
+    "parts": {
+      "навыки": 43,
+      "роль": 20,
+      "уровень": 10,
+      "место": 10
+    },
+    "matched": [
+      "Анализ рынка и конкурентов",
+      "Работа с требованиями (RFI/RFP)",
+      "Документация",
+      "B2B IT-продукты",
+      "Коммуникация и координация",
+      "Английский для документации",
+      "Управление проектами и задачами"
+    ],
+    "gaps": [
+      "SQL"
+    ],
+    "stops": [],
+    "source": "шаблон",
+    "letter_file": "letters/01_D1_junior_product_manager_b2b_saas.txt",
+    "status": "dry-run: письмо сохранено, не отправлено"
+  },
+  {
+    "id": "D2",
+    "company": "Компания «Нева Телеком Системс» (вымышленная)",
+    "title": "Системный аналитик (junior), телеком",
+    "to": "jobs@example.com",
+    "url": "https://example.com/vacancy/d2",
+    "salary": "85000-110000",
+    "score": 76,
+    "verdict": "подходит",
+    "parts": {
+      "навыки": 39,
+      "роль": 18,
+      "уровень": 10,
+      "место": 9
+    },
+    "matched": [
+      "Работа с требованиями (RFI/RFP)",
+      "Документация",
+      "B2B IT-продукты",
+      "Управление проектами и задачами",
+      "Моделирование процессов"
+    ],
+    "gaps": [
+      "SQL"
+    ],
+    "stops": [],
+    "source": "шаблон",
+    "letter_file": "letters/02_D2_sistemnyy_analitik_junior_telekom.txt",
+    "status": "dry-run: письмо сохранено, не отправлено"
+  },
+  {
+    "id": "D3",
+    "company": "ООО «Балтика Дата» (вымышленная)",
+    "title": "Продуктовый аналитик",
+    "to": "career@example.com",
+    "url": "https://example.com/vacancy/d3",
+    "salary": "100000-140000",
+    "score": 63,
+    "verdict": "можно откликнуться (есть пробелы)",
+    "parts": {
+      "навыки": 29,
+      "роль": 18,
+      "уровень": 6,
+      "место": 10
+    },
+    "matched": [
+      "Работа с требованиями (RFI/RFP)",
+      "Документация"
+    ],
+    "gaps": [
+      "SQL",
+      "Продуктовые метрики",
+      "Python",
+      "BI-инструменты"
+    ],
+    "stops": [],
+    "source": "шаблон",
+    "letter_file": "letters/03_D3_produktovyy_analitik.txt",
+    "status": "dry-run: письмо сохранено, не отправлено"
+  },
+  {
+    "id": "D5",
+    "company": "ООО «Лаборатория Невский Код» (вымышленная)",
+    "title": "Координатор IT-проектов (junior project manager)",
+    "to": "pm-jobs@example.com",
+    "url": "https://example.com/vacancy/d5",
+    "salary": "70000-95000",
+    "score": 81,
+    "verdict": "подходит",
+    "parts": {
+      "навыки": 46,
+      "роль": 15,
+      "уровень": 10,
+      "место": 10
+    },
+    "matched": [
+      "Работа с требованиями (RFI/RFP)",
+      "Документация",
+      "Коммуникация и координация",
+      "Управление проектами и задачами"
+    ],
+    "gaps": [],
+    "stops": [],
+    "source": "шаблон",
+    "letter_file": "letters/04_D5_koordinator_it_proektov_junior_project_m.txt",
+    "status": "dry-run: письмо сохранено, не отправлено"
+  },
+  {
+    "id": "D4",
+    "company": "ООО «ТехноПорт СПб» (вымышленная)",
+    "title": "Senior Product Manager",
+    "to": "recruit@example.com",
+    "url": "https://example.com/vacancy/d4",
+    "salary": "250000-320000",
+    "score": 61,
+    "verdict": "пропустить",
+    "parts": {
+      "навыки": 32,
+      "роль": 20,
+      "уровень": 0,
+      "место": 9
+    },
+    "matched": [
+      "Документация"
+    ],
+    "gaps": [
+      "SQL",
+      "Продуктовые метрики"
+    ],
+    "stops": [
+      "в названии «senior»",
+      "нужен опыт от 5 лет"
+    ]
+  }
+]
