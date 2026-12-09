@@ -1,0 +1,5 @@
+﻿id;company;title;to;score;verdict;source;letter_file;status
+D1;ООО «Северный Контур Лабс» (вымышленная);Junior Product Manager (B2B SaaS);hr@example.com;83;подходит;шаблон;letters/01_D1_junior_product_manager_b2b_saas.txt;dry-run: письмо сохранено, не отправлено
+D2;Компания «Нева Телеком Системс» (вымышленная);Системный аналитик (junior), телеком;jobs@example.com;76;подходит;шаблон;letters/02_D2_sistemnyy_analitik_junior_telekom.txt;dry-run: письмо сохранено, не отправлено
+D3;ООО «Балтика Дата» (вымышленная);Продуктовый аналитик;career@example.com;63;можно откликнуться (есть пробелы);шаблон;letters/03_D3_produktovyy_analitik.txt;dry-run: письмо сохранено, не отправлено
+D5;ООО «Лаборатория Невский Код» (вымышленная);Координатор IT-проектов (junior project manager);pm-jobs@example.com;81;подходит;шаблон;letters/04_D5_koordinator_it_proektov_junior_project_m.txt;dry-run: письмо сохранено, не отправлено
