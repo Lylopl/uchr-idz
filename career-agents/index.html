@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карьерный мультиагент и агент откликов</title>
+<meta name="description" content="Одна программа с двумя частями: агент откликов на вакансии и мультиагентная система для профессионального развития.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F7FC;--card:#fff;--ink:#1B2433;--muted:#6B7A90;--line:#E3EAF5;--accent:#2F8FE5;--accent-d:#1F73C2;--accent-soft:#E6F1FD;--radius:22px;
+ --font-h:"Unbounded","Segoe UI",system-ui,sans-serif;--font:"Onest","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+ --mono:"JetBrains Mono","DejaVu Sans Mono",Consolas,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);font-size:16px;line-height:1.55;color:var(--ink);background:var(--bg);
+ background-image:radial-gradient(620px 360px at 100% -60px,#DCEBFB 0,transparent 70%),radial-gradient(480px 320px at -80px 420px,#E6F0FC 0,transparent 70%);background-repeat:no-repeat}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.back{display:inline-block;margin:24px 0 0;color:var(--accent-d);text-decoration:none;font-size:14.5px}
+header{padding:28px 0 12px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:500;color:var(--accent-d);background:var(--accent-soft);padding:6px 12px;border-radius:999px;margin-bottom:16px}
+h1{font-family:var(--font-h);font-weight:600;font-size:clamp(24px,4vw,38px);line-height:1.2;margin:0 0 14px}
+.author{color:var(--muted);margin:0}
+h2{font-family:var(--font-h);font-weight:500;font-size:21px;margin:44px 0 16px}
+h3{font-family:var(--font-h);font-weight:500;font-size:17px;margin:0 0 10px;line-height:1.3}
+p{margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 8px 28px rgba(47,143,229,.10)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;color:var(--accent-d);background:var(--accent-soft);padding:5px 10px;border-radius:999px;margin-bottom:12px}
+ul,ol{margin:0 0 8px;padding-left:20px}
+li{margin:5px 0}
+code{font-family:var(--mono);font-size:.9em;background:var(--accent-soft);color:#174A7A;padding:1px 6px;border-radius:6px}
+pre{font-family:var(--mono);font-size:14px;background:#14213A;color:#E3ECF8;padding:18px 20px;border-radius:16px;overflow-x:auto;margin:0 0 12px;line-height:1.6}
+pre code{background:none;color:inherit;padding:0}
+pre .c{color:#8FA6C6}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:500;padding:12px 20px;border-radius:12px}
+.btn:hover{background:var(--accent-d)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 6px 22px rgba(47,143,229,.08)}
+figure img{width:100%;height:auto;display:block;border-radius:10px}
+figcaption{font-size:14.5px;color:#3A475C;margin-top:10px;padding:0 4px 4px}
+.files{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.files h3{font-size:15px}
+.files ul{list-style:none;padding:0;font-size:14.5px}
+.files a{color:var(--accent-d);text-decoration:none;word-break:break-all}
+.files a:hover{text-decoration:underline}
+footer{margin:48px 0 32px;color:var(--muted);font-size:14px}
+a:focus-visible{outline:3px solid rgba(47,143,229,.45);outline-offset:2px}
+@media (max-width:860px){.two,.gallery,.files{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← Все решения ИДЗ</a>
+  <header>
+    <span class="eyebrow">Дополнительные решения · +0,25 и +0,25</span>
+    <h1>Карьерный мультиагент и агент откликов</h1>
+    <p>Это <b>одна программа с двумя отдельными частями</b>. Каждую можно показать на защите отдельно.</p>
+    <p class="author">Ведина Елизавета, гр. 3692, СПбГЭТУ «ЛЭТИ» · курс «Управление человеческими ресурсами»</p>
+    <p style="margin-top:18px"><a class="btn" href="career-agents.zip" download>Скачать код (zip)</a></p>
+  </header>
+
+  <main>
+    <h2>Две части программы</h2>
+    <div class="two">
+      <section class="card">
+        <span class="tag">Часть 1 · +0,25</span>
+        <h3>Агент откликов на вакансии</h3>
+        <p>Берёт список вакансий и профиль кандидата, оценивает соответствие от 0 до 100, пишет сопроводительное письмо под каждую подходящую вакансию, ставит письма в очередь и ведёт журнал рассылки.</p>
+        <ul>
+          <li>Стоп-факторы: Senior в названии, опыт 3+ года, зарплата ниже порога, другой город</li>
+          <li>Слабые навыки в письме названы честно: «пока на базовом уровне, подтягиваю»</li>
+          <li>По умолчанию dry-run: письма только сохраняются в файлы</li>
+          <li>Реальная отправка выключена в коде, а при включении спрашивает y/n по каждому письму</li>
+        </ul>
+        <p><a href="run_otkliki.py">run_otkliki.py</a> · <a href="output/otkliki/report.md">отчёт части 1</a></p>
+      </section>
+      <section class="card">
+        <span class="tag">Часть 2 · +0,25</span>
+        <h3>Мультиагентная система для профразвития</h3>
+        <p>Семь агентов с разными ролями решают запрос вместе и передают работу друг другу через Координатора:</p>
+        <ul>
+          <li><b>Координатор</b>: разбирает запрос, составляет план, раздаёт задачи</li>
+          <li><b>Карьерный агент</b>: подбирает и ранжирует вакансии</li>
+          <li><b>Агент пробелов навыков</b>: сравнивает требования вакансий с навыками</li>
+          <li><b>Агент обучения</b>: план по неделям в рамках часов в неделю</li>
+          <li><b>Агент-интервьюер</b>: вопросы к собеседованию и честные подсказки</li>
+          <li><b>Критик</b>: проверяет результаты и возвращает замечания, пока не одобрит</li>
+          <li><b>Агент откликов</b>: тот же агент из части 1, всегда без отправки</li>
+        </ul>
+        <p><a href="run_multiagent.py">run_multiagent.py</a> · <a href="output/multiagent/itog.md">итог части 2</a></p>
+      </section>
+    </div>
+
+    <h2>Как запустить</h2>
+    <div class="card">
+      <p>Нужен только Python 3.10 или новее. Устанавливать ничего не нужно, всё работает офлайн, без ключей.</p>
+<pre><code>cd career-agents
+
+python run_otkliki.py            <span class="c"># часть 1, dry-run, письма в output/otkliki/letters/</span>
+python run_multiagent.py         <span class="c"># часть 2, диалог агентов, результаты в output/multiagent/</span>
+python run_all.py                <span class="c"># обе части подряд</span>
+python -m unittest discover -s tests -v     <span class="c"># 20 тестов, сеть не нужна</span></code></pre>
+      <p>Другие варианты части 1:</p>
+<pre><code>python run_otkliki.py --fresh-log                          <span class="c"># демо на 5 вымышленных вакансиях</span>
+python run_otkliki.py --vacancies data/vacancies_demo.csv  <span class="c"># вакансии из CSV</span>
+python run_otkliki.py --paste data/vacancy_pasted_example.txt   <span class="c"># вакансия вставлена текстом</span>
+python run_otkliki.py --confirm --out output/otkliki_confirm_demo   <span class="c"># покажет ОТКАЗ: отправка не настроена</span></code></pre>
+      <p>Подробно: <a href="README.md">README.md</a> и <a href="объяснение_кода.md">объяснение кода простыми словами</a>.</p>
+    </div>
+
+    <h2>Скриншоты</h2>
+    <div class="gallery">
+      <figure><a href="screenshots/01_otkliki_dry_run.png"><img src="screenshots/01_otkliki_dry_run.png" alt="Агент откликов в режиме dry-run" loading="lazy"></a><figcaption>Часть 1. Агент откликов в режиме dry-run: оценка и вердикт по каждой вакансии, Senior-вакансия отсеяна.</figcaption></figure>
+      <figure><a href="screenshots/02_otkliki_letter_and_log.png"><img src="screenshots/02_otkliki_letter_and_log.png" alt="Письмо и журнал рассылки" loading="lazy"></a><figcaption>Часть 1. Сопроводительное письмо и журнал рассылки со статусом DRY-RUN.</figcaption></figure>
+      <figure><a href="screenshots/03_otkliki_confirm_refused.png"><img src="screenshots/03_otkliki_confirm_refused.png" alt="Отказ при попытке отправки" loading="lazy"></a><figcaption>Часть 1. Запуск с <code>--confirm</code>: отправка выключена, ни одно письмо не ушло.</figcaption></figure>
+      <figure><a href="screenshots/04_multiagent_run.png"><img src="screenshots/04_multiagent_run.png" alt="Диалог агентов" loading="lazy"></a><figcaption>Часть 2. Диалог агентов: Координатор раздаёт задачи, Критик проверяет, итог одобрен.</figcaption></figure>
+      <figure><a href="screenshots/05_multiagent_gaps_critic.png"><img src="screenshots/05_multiagent_gaps_critic.png" alt="Пробелы навыков и замечание Критика" loading="lazy"></a><figcaption>Часть 2. Пробелы навыков, замечание Критика о перегруженном плане (34 ч при 8 ч в неделю) и исправленный план.</figcaption></figure>
+      <figure><a href="screenshots/06_tests.png"><img src="screenshots/06_tests.png" alt="Результаты тестов" loading="lazy"></a><figcaption>Тесты: 20 из 20 пройдены, ничего не отправляется без подтверждения.</figcaption></figure>
+    </div>
+
+    <h2>Исходный код и материалы</h2>
+    <div class="files">
+      <section class="card">
+        <h3>Документация</h3>
+        <ul>
+          <li><a href="README.md">README.md</a></li>
+          <li><a href="STRUCTURE.md">STRUCTURE.md</a></li>
+          <li><a href="PROMPTS.md">PROMPTS.md</a></li>
+          <li><a href="объяснение_кода.md">объяснение_кода.md</a></li>
+          <li><a href="career-agents.zip" download>career-agents.zip</a></li>
+        </ul>
+      </section>
+      <section class="card">
+        <h3>Код</h3>
+        <ul>
+          <li><a href="config.py">config.py</a></li>
+          <li><a href="prompts.py">prompts.py</a></li>
+          <li><a href="run_otkliki.py">run_otkliki.py</a> · <a href="run_multiagent.py">run_multiagent.py</a> · <a href="run_all.py">run_all.py</a></li>
+          <li><a href="otkliki/pipeline.py">otkliki/pipeline.py</a> · <a href="otkliki/letters.py">otkliki/letters.py</a> · <a href="otkliki/mailer.py">otkliki/mailer.py</a></li>
+          <li><a href="agents/coordinator.py">agents/coordinator.py</a> · <a href="agents/critic.py">agents/critic.py</a> · <a href="agents/learning.py">agents/learning.py</a></li>
+          <li><a href="core/scoring.py">core/scoring.py</a> · <a href="core/guard.py">core/guard.py</a> · <a href="core/models.py">core/models.py</a></li>
+          <li><a href="tests/test_all.py">tests/test_all.py</a></li>
+        </ul>
+      </section>
+      <section class="card">
+        <h3>Данные и результаты</h3>
+        <ul>
+          <li><a href="data/input.txt">data/input.txt</a> · <a href="data/vacancies_demo.json">data/vacancies_demo.json</a></li>
+          <li><a href="output/otkliki/report.md">output/otkliki/report.md</a></li>
+          <li><a href="output/otkliki/letters/01_D1_junior_product_manager_b2b_saas.txt">пример письма</a></li>
+          <li><a href="output/multiagent/transcript.md">output/multiagent/transcript.md</a></li>
+          <li><a href="output/multiagent/03_plan_razvitiya.md">output/multiagent/03_plan_razvitiya.md</a></li>
+          <li><a href="output/multiagent/itog.md">output/multiagent/itog.md</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>Учебный прототип. Вакансии в демо вымышленные. Программа ничего не отправляет, ключей и паролей в коде нет.</footer>
+</div>
+</body>
+</html>
