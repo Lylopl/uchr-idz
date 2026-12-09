@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Помощник старосты: дедлайны, сдача работ, напоминания</title>
+  <meta name="description" content="Учебный цифровой инструмент для старосты: дедлайны группы, матрица сдачи, дашборд и генератор напоминаний.">
+  <!-- Шрифты с Google Fonts необязательны: без интернета подставятся системные -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/dashboard" aria-label="Помощник старосты">
+      <span class="logo" aria-hidden="true">ПС</span>
+      <span><b>Помощник старосты</b><small id="groupLine">группа</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">☰</button>
+    <nav id="nav" aria-label="Разделы">
+      <a href="#/dashboard" data-route="dashboard">Дашборд</a>
+      <a href="#/deadlines" data-route="deadlines">Дедлайны</a>
+      <a href="#/matrix" data-route="matrix">Матрица сдачи</a>
+      <a href="#/reminders" data-route="reminders">Напоминания</a>
+      <a href="#/data" data-route="data">Данные</a>
+    </nav>
+  </header>
+  <main id="view" tabindex="-1"></main>
+  <footer class="foot">Учебный проект по курсу «Управление человеческими ресурсами». Данные только в вашем браузере, студенты в демо вымышленные. Приложение ничего не отправляет.</footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="overlay" class="overlay" hidden></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/rules.js"></script>
+  <script src="js/csv.js"></script>
+  <script src="js/remind.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/view_dashboard.js"></script>
+  <script src="js/view_deadlines.js"></script>
+  <script src="js/view_matrix.js"></script>
+  <script src="js/view_reminders.js"></script>
+  <script src="js/view_data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
