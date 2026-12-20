@@ -1,348 +1,341 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,">
-<title>Карьерный мультиагент и агент откликов</title>
-<meta name="description" content="Интерактивная веб-версия: агент откликов на вакансии и мультиагентная система из 7 агентов.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#F4F7FC;--card:#fff;--ink:#1B2433;--muted:#6B7A90;--line:#E3EAF5;
-  --accent:#2F8FE5;--accent-d:#1F73C2;--accent-soft:#E6F1FD;
-  --ok:#16794B;--ok-soft:#E8F7EF;--warn:#9A6200;--warn-soft:#FFF5DC;--skip:#A62B3A;--skip-soft:#FDECEF;
-  --radius:22px;
-  --font-h:"Unbounded","Segoe UI",system-ui,sans-serif;
-  --font:"Onest","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
-  --mono:"JetBrains Mono","DejaVu Sans Mono",Consolas,Menlo,monospace;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;font-family:var(--font);font-size:15.5px;line-height:1.55;color:var(--ink);background:var(--bg);
-  background-image:radial-gradient(620px 360px at 100% -60px,#DCEBFB 0,transparent 70%),radial-gradient(480px 320px at -80px 420px,#E6F0FC 0,transparent 70%);
-  background-repeat:no-repeat;
-}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px 56px}
-.back{display:inline-block;margin:22px 0 0;color:var(--accent-d);text-decoration:none;font-size:14.5px}
-header{padding:18px 0 10px}
-.eyebrow{display:inline-block;font-size:13px;font-weight:500;color:var(--accent-d);background:var(--accent-soft);padding:6px 12px;border-radius:999px;margin-bottom:14px}
-h1{font-family:var(--font-h);font-weight:600;font-size:clamp(22px,3.6vw,34px);line-height:1.22;margin:0 0 10px}
-h2{font-family:var(--font-h);font-weight:500;font-size:20px;margin:0 0 12px}
-h3{font-family:var(--font-h);font-weight:500;font-size:16px;margin:0 0 8px;line-height:1.35}
-.lead{color:var(--muted);margin:0 0 18px;max-width:780px}
-
-.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 22px}
-.tab-btn{
-  border:1px solid var(--line);background:var(--card);color:var(--ink);
-  font-family:var(--font);font-size:14.5px;font-weight:500;padding:11px 16px;border-radius:14px;cursor:pointer;
-  transition:all .15s ease;
-}
-.tab-btn:hover{border-color:var(--accent);color:var(--accent-d)}
-.tab-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(47,143,229,.25)}
-.tab-panel{display:none}
-.tab-panel.active{display:block}
-
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 8px 28px rgba(47,143,229,.08);margin-bottom:18px}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
-.btn,.btn-soft,.btn-ghost{
-  display:inline-flex;align-items:center;gap:8px;font-family:var(--font);font-size:14.5px;font-weight:500;
-  padding:11px 18px;border-radius:12px;cursor:pointer;text-decoration:none;border:1px solid transparent;transition:all .15s ease;
-}
-.btn{background:var(--accent);color:#fff}
-.btn:hover{background:var(--accent-d)}
-.btn:disabled{opacity:.6;cursor:wait}
-.btn-soft{background:var(--accent-soft);color:var(--accent-d);border-color:#CFE4FB}
-.btn-soft:hover{background:#D8EBFC}
-.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent-d)}
-
-.stats-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}
-.stat-pill{background:#F7FAFE;border:1px solid var(--line);padding:8px 14px;border-radius:12px;font-size:14px}
-.stat-pill.ok{background:var(--ok-soft);border-color:#C5EBD8;color:var(--ok)}
-.stat-pill.skip{background:var(--skip-soft);border-color:#F7CDD3;color:var(--skip)}
-.stat-pill.safe{background:var(--accent-soft);border-color:#CFE4FB;color:var(--accent-d)}
-
-.confirm-log{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--warn-soft);border:1px solid #F2D78C;color:#5C3D00;font-size:14.5px}
-code{font-family:var(--mono);font-size:.9em;background:var(--accent-soft);color:#174A7A;padding:1px 6px;border-radius:6px}
-
-.vac-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:0 6px 20px rgba(47,143,229,.06)}
-.vac-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
-.vac-meta{font-size:13.5px;color:var(--muted);margin-bottom:4px}
-.score-box{text-align:right;min-width:138px}
-.score-num{font-family:var(--font-h);font-size:24px;font-weight:600;color:var(--ink)}
-.score-num span{font-size:13px;font-weight:500;color:var(--muted)}
-.badge{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px}
-.badge-ok{background:var(--ok-soft);color:var(--ok)}
-.badge-warn{background:var(--warn-soft);color:var(--warn)}
-.badge-skip{background:var(--skip-soft);color:var(--skip)}
-
-.parts-bar{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:#3A475C;margin:12px 0;padding:9px 12px;background:#F7FAFE;border-radius:12px}
-.stops{background:var(--skip-soft);color:var(--skip);padding:8px 12px;border-radius:10px;font-size:13.5px;font-weight:500;margin:8px 0}
-.chips-row{display:grid;gap:8px;margin:10px 0}
-.chips-label{font-size:13.5px;color:var(--muted);margin-right:6px}
-.chip{display:inline-block;font-size:12.5px;padding:3px 9px;border-radius:999px;margin:2px 4px 2px 0}
-.chip-ok{background:var(--ok-soft);color:var(--ok)}
-.chip-gap{background:var(--warn-soft);color:var(--warn)}
-.muted{color:var(--muted);font-size:13.5px}
-
-.vac-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
-.status-tag{font-size:13px;color:var(--accent-d);font-weight:500}
-.status-tag.skip{color:var(--muted)}
-.letter-box{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:#F9FBFF;overflow:hidden}
-.letter-head{padding:9px 14px;background:var(--accent-soft);font-size:13.5px;color:#174A7A;font-weight:500}
-.letter-text{margin:0;padding:14px 16px;font-family:var(--font);font-size:14.5px;white-space:pre-wrap;line-height:1.55;color:var(--ink)}
-
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.form-grid label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:#3A475C}
-.form-grid .full{grid-column:1 / -1}
-input[type="text"],input[type="number"],select,textarea{
-  font-family:var(--font);font-size:14.5px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);
-}
-textarea{resize:vertical;min-height:84px}
-
-.agents-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px;margin:14px 0 18px}
-.agent-node{background:#F7FAFE;border:1px solid var(--line);border-radius:14px;padding:10px 12px;transition:all .2s ease}
-.agent-node.active{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px rgba(47,143,229,.28)}
-.agent-node.done{background:var(--ok-soft);border-color:#BFEAD4}
-.agent-name{font-weight:600;font-size:13.5px}
-.agent-role{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.35}
-.agent-node.active .agent-role{color:#E8F4FF}
-
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.preset-btn{border:1px solid var(--line);background:#F7FAFE;color:var(--accent-d);font-family:var(--font);font-size:13px;padding:6px 12px;border-radius:999px;cursor:pointer}
-.preset-btn:hover{background:var(--accent-soft);border-color:var(--accent)}
-.sliders-row{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:12px 0}
-.sliders-row label{display:flex;align-items:center;gap:10px;font-size:14px}
-
-.transcript{display:grid;gap:10px;margin-top:12px}
-.tr-item{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#FCFDFE}
-.tr-item.tr-warn{background:var(--warn-soft);border-color:#F0D388}
-.tr-item.tr-ok{background:var(--ok-soft);border-color:#BFEAD4}
-.tr-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px;font-size:14px}
-.tr-num{display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;border-radius:999px;background:var(--accent-soft);color:var(--accent-d);font-size:12px;font-weight:600}
-.tr-kind{font-size:12px;padding:2px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted)}
-.tr-text{font-size:14.5px}
-
-.art-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}
-.art-btn{border:1px solid var(--line);background:#fff;color:var(--ink);font-family:var(--font);font-size:13.5px;padding:8px 13px;border-radius:10px;cursor:pointer}
-.art-btn.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-d);font-weight:600}
-.artifact-viewer{
-  background:#14213A;color:#E6EEF9;font-family:var(--mono);font-size:13.5px;line-height:1.6;
-  padding:18px 20px;border-radius:16px;white-space:pre-wrap;overflow-x:auto;margin:0;
-}
-
-.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}
-.skill-row{display:grid;grid-template-columns:1fr 130px 40px;gap:10px;align-items:center;font-size:14px}
-.skill-val{font-weight:600;color:var(--accent-d);text-align:right}
-
-.files-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.files-grid ul{list-style:none;padding:0;margin:0;font-size:14px}
-.files-grid li{margin:6px 0}
-.files-grid a{color:var(--accent-d);text-decoration:none}
-.files-grid a:hover{text-decoration:underline}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
-figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
-figure img{width:100%;height:auto;display:block;border-radius:10px}
-figcaption{font-size:13.5px;color:#3A475C;margin-top:8px}
-footer{margin-top:32px;color:var(--muted);font-size:13.5px;text-align:center}
-
-@media (max-width:780px){
-  .vac-top,.form-grid,.skills-grid,.files-grid,.gallery{grid-template-columns:1fr;flex-direction:column}
-  .score-box{text-align:left}
-  .skill-row{grid-template-columns:1fr 110px 36px}
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Карьерные агенты: отклики и команда развития</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232F8FE5'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='22' fill='white'%3E%D0%9A%D0%90%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<div class="wrap">
-  <a class="back" href="../">← Все решения</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-link" href="../">← Все решения</a>
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">КА</div>
+          <div class="brand-title">Карьерные агенты</div>
+        </div>
+      </div>
 
-  <header>
-    <h1>Карьерный мультиагент и агент откликов</h1>
-    <p class="lead">Обе части проекта запускаются прямо здесь, офлайн, без установки Python и без API-ключей. Письма никуда не отправляются (режим dry-run), а исходный код Python доступен во вкладке «Код и zip».</p>
+      <nav class="tabs" role="tablist" aria-label="Разделы приложения">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="otkliki">
+          <span class="tab-dot"></span>Агент откликов
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="team">
+          <span class="tab-dot"></span>Команда агентов
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="settings">
+          <span class="tab-dot"></span>Настройки и код
+        </button>
+      </nav>
+    </div>
   </header>
 
-  <nav class="tabs" aria-label="Разделы программы">
-    <button type="button" class="tab-btn active" data-tab="otkliki">Агент откликов</button>
-    <button type="button" class="tab-btn" data-tab="multiagent">Мультиагентная система</button>
-    <button type="button" class="tab-btn" data-tab="profile">Профиль и настройки</button>
-    <button type="button" class="tab-btn" data-tab="code">Код, скриншоты и zip</button>
-  </nav>
-
-  <!-- ВКЛАДКА 1: АГЕНТ ОТКЛИКОВ -->
-  <section class="tab-panel active" id="tab-otkliki">
-    <div class="card">
-      <h2>Агент автоматических откликов (dry-run)</h2>
-      <p>Оценивает каждую вакансию от 0 до 100 (навыки до 60, роль до 20, уровень до 10, город до 10), отсеивает стоп-факторы и пишет персональное письмо под каждую подходящую вакансию.</p>
-      <div class="toolbar">
-        <button type="button" class="btn" id="btn-run-otkliki">Пересчитать и собрать письма</button>
-        <button type="button" class="btn-soft" id="btn-toggle-add">+ Добавить свою вакансию</button>
-        <button type="button" class="btn-ghost" id="btn-test-confirm">Проверить защиту (--confirm)</button>
-        <button type="button" class="btn-ghost" id="btn-download-csv">Скачать журнал CSV</button>
-      </div>
-      <div class="stats-row" id="otkliki-summary"></div>
-      <div class="confirm-log" id="confirm-log" hidden></div>
-
-      <div id="add-vacancy-wrap" hidden style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">
-        <h3>Добавить вакансию для проверки</h3>
-        <form id="add-vacancy-form" class="form-grid">
-          <label>Название вакансии<input type="text" name="title" required placeholder="Например: Junior Product Analyst"></label>
-          <label>Компания<input type="text" name="company" placeholder="Например: ООО «Тест Софт»"></label>
-          <label>Город<input type="text" name="city" value="Санкт-Петербург"></label>
-          <label>Формат
-            <select name="format">
-              <option value="гибрид">гибрид</option>
-              <option value="удалённо">удалённо</option>
-              <option value="офис">офис</option>
-            </select>
-          </label>
-          <label>Зарплата от (руб.)<input type="number" name="salary_from" value="80000"></label>
-          <label>Зарплата до (руб.)<input type="number" name="salary_to" value="110000"></label>
-          <label class="full">Описание вакансии (задачи и требования)
-            <textarea name="description" required placeholder="Задачи: анализировать требования заказчиков и вести документацию. Требования: базовый SQL, коммуникация, опыт от 0 лет."></textarea>
-          </label>
-          <div class="full">
-            <button type="submit" class="btn">Оценить и добавить в список</button>
+  <main class="main">
+    <!-- TAB 1: АГЕНТ ОТКЛИКОВ -->
+    <section id="tab-otkliki" class="tab-panel active" role="tabpanel">
+      <div class="workspace-grid otkliki-grid">
+        <!-- Left: Vacancies -->
+        <aside class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Вакансии</div>
+              <div class="panel-subtitle">Выберите позицию для разбора</div>
+            </div>
+            <span id="vac-count-badge" class="badge badge-blue">4 из 5</span>
           </div>
-        </form>
+
+          <div class="panel-body">
+            <div id="vacancy-list" class="vacancy-list"></div>
+
+            <div id="add-vacancy-box" class="add-vacancy-box">
+              <div>
+                <label class="field-label" for="new-vac-title">Название вакансии</label>
+                <input id="new-vac-title" class="input" type="text" placeholder="Например: Junior Product Manager" />
+              </div>
+              <div>
+                <label class="field-label" for="new-vac-company">Компания и город</label>
+                <input id="new-vac-company" class="input" type="text" placeholder="Например: EdTech-сервис · удалённо" />
+              </div>
+              <div>
+                <label class="field-label" for="new-vac-req">Ключевые требования</label>
+                <textarea id="new-vac-req" class="textarea" rows="2" placeholder="discovery, метрики, B2B, SQL, бэклог"></textarea>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button id="save-vacancy-btn" class="btn btn-primary btn-sm" style="flex:1;" type="button">Разобрать вакансию</button>
+                <button id="cancel-vacancy-btn" class="btn btn-outline btn-sm" type="button">Отмена</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-footer">
+            <button id="toggle-add-vacancy-btn" class="btn btn-soft btn-sm btn-block" type="button">+ Добавить свою вакансию</button>
+          </div>
+        </aside>
+
+        <!-- Center: Chat with Agent -->
+        <section class="panel">
+          <div class="panel-header">
+            <div class="chat-header-info">
+              <div class="avatar" style="background: linear-gradient(135deg, #2F8FE5, #5BB0FA);">АО</div>
+              <div>
+                <div class="panel-title">Агент откликов</div>
+                <div class="online-status">
+                  <span class="online-dot"></span>
+                  <span>Оценивает совпадение и готовит черновики писем</span>
+                </div>
+              </div>
+            </div>
+            <span class="badge badge-gray">Безопасный режим</span>
+          </div>
+
+          <div id="otkliki-chat" class="chat-messages"></div>
+
+          <div id="otkliki-chips" class="quick-replies">
+            <button class="chip-btn" type="button" data-action="shorter">Сделать письмо короче</button>
+            <button class="chip-btn" type="button" data-action="b2b">Сделать акцент на B2B-опыте</button>
+            <button class="chip-btn" type="button" data-action="questions">Добавить вопросы к рекрутеру</button>
+            <button class="chip-btn" type="button" data-action="next">Проверить другую вакансию</button>
+          </div>
+        </section>
+
+        <!-- Right: Ready Result -->
+        <aside class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Готовый результат</div>
+              <div class="panel-subtitle" id="result-vac-subtitle">Разбор и черновик письма</div>
+            </div>
+            <span id="result-status-badge" class="badge badge-green">Подходит</span>
+          </div>
+
+          <div class="panel-body">
+            <div class="score-box">
+              <div class="score-top">
+                <span style="font-size:12.5px; font-weight:600; color:var(--muted);">Совпадение с профилем</span>
+                <span id="result-score" class="score-value">88 / 100</span>
+              </div>
+              <div class="progress-track">
+                <div id="result-progress" class="progress-fill" style="width: 88%;"></div>
+              </div>
+              <div id="result-skills" class="skills-group"></div>
+            </div>
+
+            <div id="letter-editor-wrap">
+              <div class="letter-header">
+                <span class="letter-label">Черновик письма</span>
+                <button id="reset-letter-btn" class="btn btn-outline btn-sm" type="button" style="padding:4px 9px; font-size:11.5px;">Сбросить</button>
+              </div>
+              <textarea id="letter-textarea" class="letter-textarea" aria-label="Черновик сопроводительного письма"></textarea>
+              <div class="letter-actions">
+                <button id="copy-letter-btn" class="btn btn-primary btn-sm" style="flex:1;" type="button">Скопировать письмо</button>
+              </div>
+              <p style="font-size:11.5px; color:var(--muted); margin-top:8px;">
+                Ничего не отправляется без вашего клика: вы сами проверяете текст и отправляете отклик.
+              </p>
+            </div>
+
+            <div id="skip-notice-wrap" class="skip-notice" style="display:none;">
+              <strong>Отклик пропущен</strong>
+              <p id="skip-notice-text" style="margin-top:6px;"></p>
+            </div>
+          </div>
+
+          <div class="panel-footer">
+            <div class="summary-row">
+              <span id="summary-counter" class="summary-text">Подобрано 4 из 5 вакансий</span>
+              <button id="download-csv-btn" class="btn btn-outline btn-sm" type="button">Скачать журнал (CSV)</button>
+            </div>
+          </div>
+        </aside>
       </div>
-    </div>
+    </section>
 
-    <div id="otkliki-results"></div>
-  </section>
+    <!-- TAB 2: КОМАНДА АГЕНТОВ -->
+    <section id="tab-team" class="tab-panel" role="tabpanel">
+      <div class="workspace-grid team-grid">
+        <!-- Left: Request & Team Legend -->
+        <aside class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Ваш запрос</div>
+              <div class="panel-subtitle">Задайте цель и бюджет времени</div>
+            </div>
+          </div>
 
-  <!-- ВКЛАДКА 2: МУЛЬТИАГЕНТНАЯ СИСТЕМА -->
-  <section class="tab-panel" id="tab-multiagent">
-    <div class="card">
-      <h2>Мультиагентная система профессионального развития (7 агентов)</h2>
-      <p>Координатор распределяет задачу между 6 ролями. Обратите внимание на шаг 6: Критик проверяет черновик плана v1, находит перегрузку по часам и отправляет его Агенту обучения на доработку.</p>
+          <div class="panel-body">
+            <div class="preset-list">
+              <button class="preset-btn active" type="button" data-preset="pm-month">Подготовка к Junior PM за месяц</button>
+              <button class="preset-btn" type="button" data-preset="interview">Интенсив перед собеседованием</button>
+              <button class="preset-btn" type="button" data-preset="sql-metrics">Закрыть пробелы по SQL и метрикам</button>
+            </div>
 
-      <div class="presets">
-        <button type="button" class="preset-btn" data-hours="8" data-weeks="4" data-req="Хочу найти первую работу junior product manager или аналитиком в Санкт-Петербурге. Подбери подходящие вакансии, подготовь меня к собеседованию и составь план развития навыков на ближайший месяц (8 ч/нед). Напиши письма без отправки.">Стандартный запрос (8 ч/нед, 4 нед.)</button>
-        <button type="button" class="preset-btn" data-hours="6" data-weeks="3" data-req="Подбери вакансии junior и составь плотный план развития на 3 недели при бюджете 6 часов в неделю.">Сжатый план (6 ч/нед, 3 нед.)</button>
-        <button type="button" class="preset-btn" data-hours="12" data-weeks="4" data-req="Готовлюсь к собеседованиям на системного и продуктового аналитика, могу уделять 12 часов в неделю. Нужен план, вопросы и письма (dry-run).">Интенсив (12 ч/нед, 4 нед.)</button>
+            <label class="field-label" for="team-goal-input">Своя цель</label>
+            <textarea id="team-goal-input" class="textarea" rows="4">Подготовиться к стажировке и первым собеседованиям на Junior Product Manager за 4 недели без перегруза с учёбой.</textarea>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <span>Свободное время</span>
+                <span id="hours-val" class="slider-val">8 ч/нед</span>
+              </div>
+              <input id="hours-slider" type="range" min="4" max="16" step="1" value="8" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <span>Срок подготовки</span>
+                <span id="weeks-val" class="slider-val">4 нед</span>
+              </div>
+              <input id="weeks-slider" type="range" min="2" max="8" step="1" value="4" />
+            </div>
+
+            <div style="margin-top:12px;">
+              <button id="run-team-btn" class="btn btn-primary btn-block" type="button">Запустить обсуждение</button>
+              <label class="checkbox-row">
+                <input id="instant-mode-chk" type="checkbox" />
+                <span>Показать сразу без задержки</span>
+              </label>
+            </div>
+
+            <div class="legend-box">
+              <div class="legend-title">Команда из 7 агентов</div>
+              <div id="agent-legend" class="agent-legend"></div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Center: Multi-Agent Group Chat -->
+        <section class="panel">
+          <div class="panel-header">
+            <div class="chat-header-info">
+              <div class="avatar" style="background: linear-gradient(135deg, #2F8FE5, #6366F1);">7</div>
+              <div>
+                <div class="panel-title">Обсуждение команды агентов</div>
+                <div class="online-status">
+                  <span class="online-dot"></span>
+                  <span id="team-chat-status">7 агентов · обсуждение завершено</span>
+                </div>
+              </div>
+            </div>
+            <span class="badge badge-amber">С проверкой Критика</span>
+          </div>
+
+          <div id="team-chat" class="chat-messages"></div>
+        </section>
+
+        <!-- Right: Balanced Plan & Interview Questions -->
+        <aside class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Итоговый план</div>
+              <div class="panel-subtitle">После проверки Критика (версия v2)</div>
+            </div>
+            <span id="plan-budget-badge" class="badge badge-green">8 ч/нед</span>
+          </div>
+
+          <div class="panel-body">
+            <div class="plan-section">
+              <div class="plan-section-title">План развития по неделям</div>
+              <div id="plan-weeks-list"></div>
+            </div>
+
+            <div class="plan-section" style="margin-bottom:0;">
+              <div class="plan-section-title">Вопросы от Интервьюера</div>
+              <div id="interview-questions-list" class="question-list"></div>
+            </div>
+          </div>
+
+          <div class="panel-footer">
+            <button id="download-plan-btn" class="btn btn-primary btn-sm btn-block" type="button">Скачать план (.md)</button>
+          </div>
+        </aside>
       </div>
+    </section>
 
-      <textarea id="ma-request" style="width:100%">Хочу найти первую работу junior product manager или аналитиком в Санкт-Петербурге. Подбери подходящие вакансии, подготовь меня к собеседованию и составь план развития навыков на ближайший месяц. Могу уделять учёбе около 8 часов в неделю. Ещё напиши сопроводительные письма на подходящие вакансии, но ничего не отправляй.</textarea>
+    <!-- TAB 3: НАСТРОЙКИ И КОД -->
+    <section id="tab-settings" class="tab-panel" role="tabpanel">
+      <div class="settings-grid">
+        <!-- Card 1: Skills Profile -->
+        <div class="settings-card">
+          <h2>Профиль навыков (1-5)</h2>
+          <p class="settings-desc">Измените уровень навыков или порог отбора: оценки вакансий на вкладке 1 и разбор пробелов на вкладке 2 обновятся сразу.</p>
 
-      <div class="sliders-row">
-        <label>Бюджет времени: <input type="range" id="ma-hours" min="4" max="16" value="8"> <strong><span id="ma-hours-val">8</span> ч/нед</strong></label>
-        <label>Горизонт: <input type="range" id="ma-weeks" min="2" max="6" value="4"> <strong><span id="ma-weeks-val">4</span> нед.</strong></label>
-        <label><input type="checkbox" id="ma-instant"> Показать без анимации</label>
-      </div>
+          <div id="skills-sliders"></div>
 
-      <div class="toolbar">
-        <button type="button" class="btn" id="btn-run-multiagent">Запустить 7 агентов</button>
-      </div>
+          <div class="slider-group" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+            <div class="slider-head">
+              <span>Минимальный порог отбора вакансии</span>
+              <span id="threshold-val" class="slider-val">60%</span>
+            </div>
+            <input id="threshold-slider" type="range" min="40" max="85" step="5" value="60" />
+          </div>
 
-      <div class="agents-strip" id="agents-strip"></div>
-      <div class="transcript" id="ma-transcript">
-        <div class="muted">Нажмите «Запустить 7 агентов», чтобы увидеть живой диалог агентов и проверку Критика.</div>
-      </div>
-
-      <div id="ma-artifacts-wrap" hidden>
-        <div class="art-tabs">
-          <button type="button" class="art-btn active" data-art="itog">Итог (itog.md)</button>
-          <button type="button" class="art-btn" data-art="vacancies">01. Вакансии</button>
-          <button type="button" class="art-btn" data-art="gaps">02. Пробелы</button>
-          <button type="button" class="art-btn" data-art="plan">03. План v2</button>
-          <button type="button" class="art-btn" data-art="interview">04. Интервью</button>
-          <button type="button" class="art-btn" data-art="critic">05. Критик</button>
-          <button type="button" class="art-btn" data-art="letters">06. Письма</button>
-          <button type="button" class="btn-ghost" id="btn-download-itog" style="margin-left:auto;padding:7px 13px;font-size:13.5px">Скачать отчёт (.md)</button>
+          <div id="live-sync-banner" class="live-sync-banner">
+            Сейчас подходят 4 из 5 вакансий · слабая зона: SQL и аналитика
+          </div>
         </div>
-        <pre class="artifact-viewer" id="artifact-viewer"></pre>
-      </div>
-    </div>
-  </section>
 
-  <!-- ВКЛАДКА 3: ПРОФИЛЬ И НАСТРОЙКИ -->
-  <section class="tab-panel" id="tab-profile">
-    <div class="card">
-      <h2>Профиль навыков (из <code>data/input.txt</code>)</h2>
-      <p>Подвигайте ползунки самооценки (1–5), чтобы увидеть, как меняется оценка вакансий в Части 1 и план развития в Части 2.</p>
-      <div class="skills-grid" id="skills-editor"></div>
-    </div>
+        <!-- Card 2: Send Safety Guard -->
+        <div class="settings-card">
+          <h2>Безопасность отправки</h2>
+          <p class="settings-desc">В Python-коде (<code>core/guard.py</code>) действует защита <code>--confirm</code>: без явного подтверждения реальная отправка писем заблокирована.</p>
 
-    <div class="card">
-      <h2>Пороги фильтров (из <code>config.py</code>)</h2>
-      <div class="form-grid">
-        <label>Минимальная зарплата (<code>MIN_SALARY</code>)<input type="number" id="cfg-min-salary" step="5000"></label>
-        <label>Порог для отклика (<code>MIN_SCORE_TO_APPLY</code>)<input type="number" id="cfg-min-score" min="0" max="100"></label>
-        <label>Порог «подходит» (<code>STRONG_SCORE</code>)<input type="number" id="cfg-strong-score" min="0" max="100"></label>
-        <label>Макс. требуемый опыт, лет (<code>MAX_YEARS_OK</code>)<input type="number" id="cfg-max-years" min="0" max="10"></label>
-      </div>
-      <div style="margin-top:14px">
-        <button type="button" class="btn-ghost" id="btn-reset-profile">Сбросить настройки к исходным</button>
-      </div>
-    </div>
-  </section>
+          <div class="guard-actions">
+            <button id="guard-safe-btn" class="btn btn-soft btn-sm" type="button">Запуск без --confirm</button>
+            <button id="guard-confirm-btn" class="btn btn-outline btn-sm" type="button">Проверка с --confirm</button>
+          </div>
 
-  <!-- ВКЛАДКА 4: КОД, СКРИНШОТЫ И ZIP -->
-  <section class="tab-panel" id="tab-code">
-    <div class="card">
-      <h2>Исходный код Python и документация</h2>
-      <p>Веб-приложение выше повторяет логику Python-программы. Полный код (20 юнит-тестов, необязательные режимы Yandex GPT, OpenAI и Ollama) можно скачать архивом или открыть по файлам.</p>
-      <div class="toolbar">
-        <a class="btn" href="career-agents.zip" download>Скачать код Python (zip)</a>
-        <a class="btn-soft" href="объяснение_кода.md">Объяснение кода простыми словами</a>
-        <a class="btn-ghost" href="README.md">README.md</a>
-      </div>
-
-      <div class="files-grid" style="margin-top:16px">
-        <div>
-          <h3>Документация</h3>
-          <ul>
-            <li><a href="README.md">README.md</a></li>
-            <li><a href="STRUCTURE.md">STRUCTURE.md</a></li>
-            <li><a href="PROMPTS.md">PROMPTS.md</a></li>
-            <li><a href="объяснение_кода.md">объяснение_кода.md</a></li>
-            <li><a href="config.py">config.py</a> · <a href="prompts.py">prompts.py</a></li>
-          </ul>
+          <div id="guard-console" class="guard-console">$ python run_otkliki.py
+[guard] Режим черновиков (dry-run): флаг --confirm не передан.
+[guard] Реальная отправка заблокирована.
+[ok] Сохранено 4 черновика писем в output/otkliki/letters/
+[ok] Журнал очереди записан в output/otkliki/queue.csv</div>
         </div>
-        <div>
-          <h3>Ключевые модули</h3>
-          <ul>
-            <li><a href="run_otkliki.py">run_otkliki.py</a> · <a href="run_multiagent.py">run_multiagent.py</a></li>
-            <li><a href="otkliki/pipeline.py">otkliki/pipeline.py</a> · <a href="otkliki/letters.py">otkliki/letters.py</a></li>
-            <li><a href="agents/coordinator.py">agents/coordinator.py</a> · <a href="agents/critic.py">agents/critic.py</a></li>
-            <li><a href="core/scoring.py">core/scoring.py</a> · <a href="core/guard.py">core/guard.py</a></li>
-            <li><a href="app.js">app.js (веб-движок)</a> · <a href="tests/test_all.py">tests/test_all.py</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Данные и примеры вывода</h3>
-          <ul>
-            <li><a href="data/input.txt">data/input.txt</a></li>
-            <li><a href="data/vacancies_demo.json">data/vacancies_demo.json</a></li>
-            <li><a href="output/otkliki/report.md">output/otkliki/report.md</a></li>
-            <li><a href="output/multiagent/transcript.md">output/multiagent/transcript.md</a></li>
-            <li><a href="output/multiagent/itog.md">output/multiagent/itog.md</a></li>
-          </ul>
+
+        <!-- Card 3: Python Code & Docs -->
+        <div class="settings-card">
+          <h2>Исходный код Python и документация</h2>
+          <p class="settings-desc">Открытые файлы проекта, структура модулей и архив для локального запуска.</p>
+
+          <div class="file-links">
+            <a class="file-link-card" href="README.md" target="_blank" rel="noopener">
+              <span class="file-link-name">README.md</span>
+              <span class="file-link-desc">Описание и запуск</span>
+            </a>
+            <a class="file-link-card" href="STRUCTURE.md" target="_blank" rel="noopener">
+              <span class="file-link-name">STRUCTURE.md</span>
+              <span class="file-link-desc">Схема файлов и ролей</span>
+            </a>
+            <a class="file-link-card" href="%D0%BE%D0%B1%D1%8A%D1%8F%D1%81%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5_%D0%BA%D0%BE%D0%B4%D0%B0.md" target="_blank" rel="noopener">
+              <span class="file-link-name">объяснение_кода.md</span>
+              <span class="file-link-desc">Разбор логики по шагам</span>
+            </a>
+            <a class="file-link-card" href="config.py" target="_blank" rel="noopener">
+              <span class="file-link-name">config.py</span>
+              <span class="file-link-desc">Профиль и веса</span>
+            </a>
+            <a class="file-link-card" href="run_otkliki.py" target="_blank" rel="noopener">
+              <span class="file-link-name">run_otkliki.py</span>
+              <span class="file-link-desc">Сценарий откликов</span>
+            </a>
+            <a class="file-link-card" href="run_multiagent.py" target="_blank" rel="noopener">
+              <span class="file-link-name">run_multiagent.py</span>
+              <span class="file-link-desc">Запуск 7 агентов</span>
+            </a>
+          </div>
+
+          <a class="btn btn-primary btn-block" href="career-agents.zip" download>Скачать архив с кодом (career-agents.zip)</a>
         </div>
       </div>
-    </div>
+    </section>
+  </main>
 
-    <div class="card">
-      <h2>Скриншоты консольной Python-версии</h2>
-      <div class="gallery">
-        <figure>
-          <img src="screenshots/01_otkliki_dry_run.png" alt="Запуск агента откликов">
-          <figcaption>Часть 1. Оценка 5 демо-вакансий в консоли (dry-run).</figcaption>
-        </figure>
-        <figure>
-          <img src="screenshots/04_multiagent_run.png" alt="Диалог 7 агентов">
-          <figcaption>Часть 2. Диалог 7 агентов и замечание Критика по перегрузке.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <footer>Вакансии в демо вымышленные. Работает офлайн в браузере, ничего не отправляет.</footer>
-</div>
-<script src="app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
