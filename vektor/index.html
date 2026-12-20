@@ -1,201 +1,259 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Вектор — ассистент личного бренда Елизаветы Вединой</title>
-  <meta name="description" content="ИИ-ассистент личного бренда: системный промпт, база знаний, сценарии и локальное демо без ключей." />
-  <link rel="stylesheet" href="css/styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Вектор · Тренажёр собеседований на Junior PM</title>
+  <meta name="description" content="Интерактивный тренажёр подготовки к собеседованию на Junior Product Manager: тесты, продуктовые кейсы с проверкой по рубрике, конструктор STAR и трекер прогресса.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <button class="brand" type="button" data-go="overview" aria-label="На обзор">
-        <span class="mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-            <path d="M3 15 L8 3 L11 9 L15 6 L12 15 Z" fill="currentColor"/>
-          </svg>
-        </span>
-        <span>
-          <span class="brand-name">ВЕКТОР</span>
-          <span class="brand-sub">Ассистент личного бренда</span>
-        </span>
+  <div class="app-shell">
+    <div class="top-bar">
+      <div class="top-bar-left">
+        <a class="back-link" href="../">&larr; Все решения</a>
+        <span class="top-divider" aria-hidden="true"></span>
+        <div class="brand-lockup">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name">Вектор</span>
+          <span class="brand-pill">Junior PM</span>
+        </div>
+      </div>
+      <button type="button" class="readiness-chip" id="headerReadinessBtn" title="Открыть панель прогресса">
+        <span class="readiness-label">Готовность</span>
+        <strong class="readiness-value" id="headerReadinessVal">0%</strong>
       </button>
-      <nav aria-label="Разделы">
-        <button class="nav-btn" type="button" data-go="overview">Обзор</button>
-        <button class="nav-btn" type="button" data-go="knowledge">База знаний</button>
-        <button class="nav-btn" type="button" data-go="scenarios">Сценарии</button>
-        <button class="nav-btn" type="button" data-go="demo">Демо</button>
-        <button class="nav-btn" type="button" data-go="examples">Примеры</button>
-        <button class="nav-btn" type="button" data-go="prompt">Промпт</button>
-        <button class="nav-btn" type="button" data-go="idz">О решении</button>
-      </nav>
     </div>
-  </header>
 
-  <main class="wrap">
-    <section class="view" data-view="overview">
-      <div class="hero">
-        <div>
-          <h1>Ассистент, который не додумывает ваш опыт</h1>
-          <p class="lede">«Вектор» помогает Елизавете Вединой развивать ценность и делать её видимой: единое позиционирование, кейсы, тексты и подготовка к отбору на роль Junior Product / Project Manager в B2B IT.</p>
-          <div class="hero-actions">
-            <button class="btn btn-accent" type="button" data-go="demo">Открыть демо</button>
-            <button class="btn btn-ghost" type="button" data-go="scenarios">Смотреть сценарии</button>
-            <button class="btn btn-ghost" type="button" data-go="idz">Описание решения</button>
+    <header class="hero">
+      <div class="hero-text">
+        <h1>Тренажёр собеседований на Junior PM</h1>
+        <p class="hero-lead">Практикуйте продуктовые тесты, разбирайте кейсы по рубрике, собирайте сильные STAR-истории и отслеживайте прогресс подготовки прямо в браузере.</p>
+      </div>
+      <nav class="main-tabs" role="tablist" aria-label="Разделы тренажёра">
+        <button type="button" class="tab-btn active" data-tab="tests" role="tab" aria-selected="true">
+          <span>Тесты</span>
+          <span class="tab-count" id="tabCountTests">0/16</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="cases" role="tab" aria-selected="false">
+          <span>Кейсы</span>
+          <span class="tab-count" id="tabCountCases">0/6</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="star" role="tab" aria-selected="false">
+          <span>STAR-интервью</span>
+          <span class="tab-count" id="tabCountStar">0/6</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="progress" role="tab" aria-selected="false">
+          <span>Прогресс</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- TAB 1: TESTS -->
+      <section class="tab-panel active" id="panel-tests" role="tabpanel">
+        <div class="card toolbar-card">
+          <div class="filter-row" id="topicPills"></div>
+          <div class="quiz-actions">
+            <button type="button" class="btn-soft" id="blitzBtn">Случайный блиц (5 вопросов)</button>
+            <button type="button" class="btn-ghost" id="retryWrongBtn">Повторить ошибки (0)</button>
+            <button type="button" class="btn-ghost" id="resetFilterAnswersBtn">Сбросить ответы в подборке</button>
           </div>
         </div>
-        <aside class="hero-aside">
-          <strong>Как это устроено</strong>
-          <p>1. Системный промпт задаёт роль и запрет на выдуманные достижения.</p>
-          <p>2. База знаний держит только подтверждённые факты.</p>
-          <p>3. Сценарии собирают готовый результат: таблицу, текст или план.</p>
-          <p>Локальный режим работает без ключей и без интернета. Пакет промпта можно скопировать в любую языковую модель.</p>
-        </aside>
-      </div>
 
-      <div class="grid-3">
-        <article class="card">
-          <h3>Ценность</h3>
-          <p class="muted">Закрытие пробелов, оформление кейсов, подготовка к собеседованию — развитие себя как человеческого ресурса.</p>
-        </article>
-        <article class="card">
-          <h3>Видимость</h3>
-          <p class="muted">Единый заголовок, «О себе», контент-план и черновики заметок в ритме: 1 кейс в квартал, 1 заметка в месяц.</p>
-        </article>
-        <article class="card">
-          <h3>Честность</h3>
-          <p class="muted">Никаких выдуманных KPI и внутренних документов работодателя. Пробел называется пробелом.</p>
-        </article>
-      </div>
+        <div class="quiz-layout">
+          <div class="card quiz-main-card">
+            <div class="quiz-meta-row">
+              <div class="quiz-badges">
+                <span class="pill-blue" id="quizTopicBadge">Тема</span>
+                <span class="pill-muted" id="quizModeBadge">Вопрос 1 из 16</span>
+              </div>
+              <div class="quiz-score-mini" id="quizScoreMini">Верно: 0 из 0</div>
+            </div>
 
-      <section class="panel">
-        <p class="eyebrow">Самооценка компетенций</p>
-        <h2>Где уже есть доказательство, а где план</h2>
-        <p class="muted">Шкала 1–5 отражает текущую самооценку, не аттестация работодателя и не требования конкретной вакансии.</p>
-        <div class="table-wrap">
-          <table id="comp-table"></table>
+            <div class="progress-track">
+              <div class="progress-fill" id="quizProgressFill" style="width: 0%"></div>
+            </div>
+
+            <h2 class="quiz-question" id="quizQuestionText"></h2>
+            <div class="options-list" id="quizOptions"></div>
+
+            <div class="feedback-box hidden" id="quizFeedback"></div>
+
+            <div class="quiz-nav-footer">
+              <button type="button" class="btn-ghost" id="prevQuestionBtn">&larr; Назад</button>
+              <button type="button" class="btn" id="nextQuestionBtn">Следующий вопрос &rarr;</button>
+            </div>
+          </div>
+
+          <aside class="card quiz-sidebar">
+            <h3>Навигация по вопросам</h3>
+            <p class="sidebar-hint">Нажмите на номер, чтобы перейти к нужному вопросу.</p>
+            <div class="question-grid" id="questionGrid"></div>
+            <div class="legend-list">
+              <span class="legend-item"><i class="dot dot-ok"></i> Верно</span>
+              <span class="legend-item"><i class="dot dot-err"></i> Ошибка</span>
+              <span class="legend-item"><i class="dot dot-idle"></i> Не отвечен</span>
+            </div>
+          </aside>
         </div>
       </section>
-    </section>
 
-    <section class="view" data-view="knowledge">
-      <div class="panel">
-        <p class="eyebrow">База знаний</p>
-        <h2>Факты, на которые опирается ассистент</h2>
-        <p class="muted">Если факта здесь нет, локальный движок и системный промпт требуют это прямо сказать, а не додумать.</p>
-        <div class="toolbar">
-          <button class="btn btn-ink" type="button" id="btn-copy-knowledge">Скопировать базу знаний</button>
-        </div>
-      </div>
-      <div class="facts" id="knowledge-facts"></div>
-      <div class="grid-2">
-        <section class="panel">
-          <h3>Конструкция бренда</h3>
-          <div class="table-wrap"><table id="knowledge-brand"></table></div>
-        </section>
-        <section class="panel">
-          <h3>Навыки</h3>
-          <p><strong>Подтверждено практикой</strong></p>
-          <ul id="skill-yes"></ul>
-          <p><strong>В развитии</strong></p>
-          <ul id="skill-dev"></ul>
-        </section>
-      </div>
-      <div class="grid-2">
-        <section class="panel">
-          <h3>Пометки и уточнения</h3>
-          <ul id="knowledge-notes"></ul>
-        </section>
-        <section class="panel">
-          <h3>Не выдавать за сделанное</h3>
-          <ul id="knowledge-open"></ul>
-        </section>
-      </div>
-    </section>
+      <!-- TAB 2: CASES -->
+      <section class="tab-panel" id="panel-cases" role="tabpanel">
+        <div class="split-layout">
+          <aside class="card side-list-card">
+            <div class="side-list-head">
+              <h3>Продуктовые кейсы</h3>
+              <span class="pill-blue">6 задач</span>
+            </div>
+            <div class="case-list" id="caseList"></div>
+          </aside>
 
-    <section class="view" data-view="scenarios">
-      <div class="panel">
-        <p class="eyebrow">Восемь сценариев</p>
-        <h2>Готовые режимы работы</h2>
-        <p class="muted">Кнопка «Промпт» копирует пакет: системная инструкция + база знаний + сценарий. Его можно вставить в ChatGPT, YandexGPT, GigaChat или Cursor.</p>
-      </div>
-      <div class="grid-2" id="scenario-grid"></div>
-    </section>
+          <div class="card workspace-card" id="caseWorkspace">
+            <div class="workspace-head">
+              <div>
+                <div class="meta-pills">
+                  <span class="pill-blue" id="caseTopicPill"></span>
+                  <span class="pill-muted" id="caseDiffPill"></span>
+                  <span class="pill-ok hidden" id="caseBestPill"></span>
+                </div>
+                <h2 id="caseTitle"></h2>
+              </div>
 
-    <section class="view" data-view="demo">
-      <div class="panel">
-        <p class="eyebrow">Демонстрация</p>
-        <h2>Собрать ответ локально</h2>
-        <p class="lede" id="scenario-lead"></p>
-      </div>
-      <div class="demo-layout">
-        <form class="panel" onsubmit="return false;">
-          <label for="scenario-select">Сценарий</label>
-          <select id="scenario-select"></select>
-          <label for="scenario-input" id="input-label" style="margin-top:14px">Вводные</label>
-          <textarea id="scenario-input"></textarea>
-          <div class="row-actions">
-            <button class="btn btn-accent" type="button" id="btn-run">Собрать ответ</button>
-            <button class="btn btn-ghost" type="button" id="btn-example">Показать пример</button>
-            <button class="btn btn-ink" type="button" id="btn-copy-pack">Скопировать пакет промпта</button>
+              <div class="timer-widget" aria-label="Таймер ответа">
+                <div class="timer-display" id="timerDisplay">05:00</div>
+                <div class="timer-controls">
+                  <button type="button" class="btn-xs" id="timerToggleBtn">Старт</button>
+                  <button type="button" class="btn-xs-ghost" id="timerResetBtn">Сброс</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="brief-box" id="caseBrief"></div>
+
+            <div class="hints-block">
+              <div class="hints-header">
+                <span class="section-label">Пошаговые подсказки</span>
+                <div class="hint-buttons" id="hintButtons"></div>
+              </div>
+              <div class="hints-revealed" id="hintsRevealed"></div>
+            </div>
+
+            <div class="answer-block">
+              <div class="answer-label-row">
+                <label class="section-label" for="caseAnswerInput">Ваш разбор кейса</label>
+                <span class="muted-small" id="caseWordCount">0 слов</span>
+              </div>
+              <textarea id="caseAnswerInput" rows="7" placeholder="Опишите ваш подход по шагам: диагностика, гипотезы, метрики, сегменты, решение..."></textarea>
+              <div class="action-row">
+                <button type="button" class="btn" id="evaluateCaseBtn">Проверить ответ</button>
+                <button type="button" class="btn-soft" id="toggleSampleBtn">Эталонный разбор</button>
+                <button type="button" class="btn-ghost" id="copyLlmPromptBtn">Скопировать промпт для разбора в LLM</button>
+              </div>
+            </div>
+
+            <div class="rubric-result hidden" id="caseRubricResult"></div>
+            <div class="sample-box hidden" id="caseSampleBox"></div>
           </div>
-        </form>
-        <div class="panel output" id="demo-output" tabindex="-1">
-          <p class="note">Выберите сценарий и нажмите «Собрать ответ». Для сопоставления с вакансией уже подставлен учебный пример: в нём есть и сильные пересечения, и честный пробел по SQL.</p>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="view" data-view="examples">
-      <div class="panel">
-        <p class="eyebrow">Примеры работы</p>
-        <h2>Примеры диалогов на данных Лизы</h2>
-        <p class="muted">Короткие фрагменты из полного файла examples.md. Их можно показывать на защите как ожидаемое поведение ассистента.</p>
-      </div>
-      <div id="example-list"></div>
-    </section>
+      <!-- TAB 3: STAR -->
+      <section class="tab-panel" id="panel-star" role="tabpanel">
+        <div class="split-layout">
+          <aside class="card side-list-card">
+            <div class="side-list-head">
+              <h3>Поведенческие вопросы</h3>
+              <span class="pill-blue">6 тем</span>
+            </div>
+            <div class="star-list" id="starList"></div>
+            <div class="side-footer">
+              <button type="button" class="btn-soft full-width" id="downloadStarMdBtn">Скачать шпаргалку (.md)</button>
+            </div>
+          </aside>
 
-    <section class="view" data-view="prompt">
-      <div class="panel">
-        <p class="eyebrow">Настройка</p>
-        <h2>Системный промпт</h2>
-        <p class="muted">Эту инструкцию нужно вставлять в системное поле модели. Вместе с базой знаний и сценарием она и есть «настроенный ассистент».</p>
-        <div class="toolbar">
-          <button class="btn btn-ink" type="button" id="btn-copy-prompt">Скопировать промпт</button>
+          <div class="card workspace-card">
+            <div class="meta-pills">
+              <span class="pill-blue">Метод STAR</span>
+              <span class="pill-muted" id="starStatusPill">Пусто</span>
+            </div>
+            <h2 id="starQuestionTitle"></h2>
+            <p class="intent-box" id="starIntent"></p>
+
+            <div class="star-form">
+              <div class="star-field">
+                <label for="starS"><strong>S · Ситуация</strong> <span class="field-tip">Контекст, продукт или команда, масштаб задачи</span></label>
+                <textarea id="starS" rows="2"></textarea>
+              </div>
+              <div class="star-field">
+                <label for="starT"><strong>T · Задача</strong> <span class="field-tip">Ваша конкретная цель, ответственность и ограничения</span></label>
+                <textarea id="starT" rows="2"></textarea>
+              </div>
+              <div class="star-field">
+                <label for="starA"><strong>A · Ваши действия</strong> <span class="field-tip">Личный вклад от первого лица («я сделал(а)»), 2-3 конкретных шага</span></label>
+                <textarea id="starA" rows="3"></textarea>
+              </div>
+              <div class="star-field">
+                <label for="starR"><strong>R · Результат и выводы</strong> <span class="field-tip">Измеримый эффект, цифры или артефакт, главный урок</span></label>
+                <textarea id="starR" rows="2"></textarea>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button type="button" class="btn" id="checkStarBtn">Проверить структуру</button>
+              <button type="button" class="btn-soft" id="saveStarBtn">Сохранить черновик</button>
+              <button type="button" class="btn-ghost" id="loadStarSampleBtn">Показать сильный пример</button>
+            </div>
+
+            <div class="star-feedback hidden" id="starFeedback"></div>
+          </div>
         </div>
-        <pre id="system-prompt" class="prompt-box"></pre>
-      </div>
-    </section>
+      </section>
 
-    <section class="view" data-view="idz">
-      <div class="panel">
-        <p class="eyebrow">О решении</p>
-        <h2>Короткое описание инструмента</h2>
-        <p class="muted">Готовый текст от первого лица. Ссылка на ассистент: <a href="https://lylopl.github.io/uchr-idz/vektor/">https://lylopl.github.io/uchr-idz/vektor/</a></p>
-        <div class="toolbar">
-          <button class="btn btn-ink" type="button" id="btn-copy-idz">Скопировать текст</button>
+      <!-- TAB 4: PROGRESS -->
+      <section class="tab-panel" id="panel-progress" role="tabpanel">
+        <div class="kpi-grid" id="progressKpiGrid"></div>
+
+        <div class="progress-two-col">
+          <div class="card">
+            <h3>Уровень по направлениям</h3>
+            <p class="muted-text">Шкала собирается автоматически по вашим результатам в тестах, кейсах и STAR-историях.</p>
+            <div class="mastery-list" id="masteryList"></div>
+          </div>
+
+          <div class="progress-right-col">
+            <div class="card rec-card" id="recommendationCard"></div>
+
+            <div class="card danger-zone-card">
+              <h3>Управление данными</h3>
+              <p class="muted-text">Прогресс хранится локально в вашем браузере (localStorage) и никуда не отправляется.</p>
+              <div id="resetActionWrap">
+                <button type="button" class="btn-ghost-danger" id="resetAllBtn">Сбросить прогресс</button>
+              </div>
+              <div class="confirm-inline hidden" id="resetConfirmBox">
+                <span>Точно очистить все ответы, оценки кейсов и черновики STAR?</span>
+                <div class="confirm-inline-btns">
+                  <button type="button" class="btn-danger" id="confirmResetYesBtn">Да, сбросить</button>
+                  <button type="button" class="btn-ghost" id="confirmResetNoBtn">Отмена</button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div id="idz-text" class="prompt-box"></div>
-        <div class="qr-box">
-          <img src="assets/qr-local.png" alt="QR-код со ссылкой на ассистент «Вектор»: https://lylopl.github.io/uchr-idz/vektor/" width="160" height="160" />
-          <div>
-            <h3>Про QR-код</h3>
-            <p>QR-код ведёт на эту страницу: <a href="https://lylopl.github.io/uchr-idz/vektor/">https://lylopl.github.io/uchr-idz/vektor/</a>. Его можно поставить на слайд 5.1 roadmap.</p>
-                      </div>
-        </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+  </div>
 
-  <footer>
-    <div class="wrap">
-      «Вектор» · ИИ-ассистент личного бренда · 2026 · без ключей в коде
-    </div>
-  </footer>
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js"></script>
-  <script src="js/engine.js"></script>
+  <script src="js/data_tests.js"></script>
+  <script src="js/data_cases.js"></script>
+  <script src="js/data_star.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
