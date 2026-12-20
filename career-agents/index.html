@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>Карьерный мультиагент и агент откликов</title>
-<meta name="description" content="Интерактивная веб-версия: агент откликов на вакансии (+0,25) и мультиагентная система из 7 агентов (+0,25).">
+<meta name="description" content="Интерактивная веб-версия: агент откликов на вакансии и мультиагентная система из 7 агентов.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
@@ -158,17 +158,16 @@ footer{margin-top:32px;color:var(--muted);font-size:13.5px;text-align:center}
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="../">← Все цифровые решения ИДЗ</a>
+  <a class="back" href="../">← Все решения</a>
 
   <header>
-    <div class="eyebrow">Бонусные пункты УЧР · +0,25 и +0,25 · Работает прямо в браузере</div>
     <h1>Карьерный мультиагент и агент откликов</h1>
     <p class="lead">Обе части проекта запускаются прямо здесь, офлайн, без установки Python и без API-ключей. Письма никуда не отправляются (режим dry-run), а исходный код Python доступен во вкладке «Код и zip».</p>
   </header>
 
   <nav class="tabs" aria-label="Разделы программы">
-    <button type="button" class="tab-btn active" data-tab="otkliki">Часть 1. Агент откликов (+0,25)</button>
-    <button type="button" class="tab-btn" data-tab="multiagent">Часть 2. Мультиагентная система (+0,25)</button>
+    <button type="button" class="tab-btn active" data-tab="otkliki">Агент откликов</button>
+    <button type="button" class="tab-btn" data-tab="multiagent">Мультиагентная система</button>
     <button type="button" class="tab-btn" data-tab="profile">Профиль и настройки</button>
     <button type="button" class="tab-btn" data-tab="code">Код, скриншоты и zip</button>
   </nav>
@@ -285,7 +284,7 @@ footer{margin-top:32px;color:var(--muted);font-size:13.5px;text-align:center}
   <!-- ВКЛАДКА 4: КОД, СКРИНШОТЫ И ZIP -->
   <section class="tab-panel" id="tab-code">
     <div class="card">
-      <h2>Исходный код Python и документация для КТ3</h2>
+      <h2>Исходный код Python и документация</h2>
       <p>Веб-приложение выше повторяет логику Python-программы. Полный код (20 юнит-тестов, необязательные режимы Yandex GPT, OpenAI и Ollama) можно скачать архивом или открыть по файлам.</p>
       <div class="toolbar">
         <a class="btn" href="career-agents.zip" download>Скачать код Python (zip)</a>
@@ -342,7 +341,7 @@ footer{margin-top:32px;color:var(--muted);font-size:13.5px;text-align:center}
     </div>
   </section>
 
-  <footer>Учебный прототип (УЧР, ЛЭТИ, гр. 3692). Вакансии вымышленные. Работает офлайн в браузере, ничего не отправляет.</footer>
+  <footer>Вакансии в демо вымышленные. Работает офлайн в браузере, ничего не отправляет.</footer>
 </div>
 <script src="app.js"></script>
 </body>
